@@ -86,6 +86,13 @@ if not res or len(res[1]) < len(ids) * 0.6:
     print("CSV non disponibile, provo il servizio impianto per impianto")
     res = from_api()
 data, P = res
+cur = re.search(r'const PREZZI_DATA="(\d{2})/(\d{2})/(\d{4})";', html)
+if cur:
+    d0 = dt.date(int(cur.group(3)), int(cur.group(2)), int(cur.group(1)))
+    d1 = dt.datetime.strptime(data, "%d/%m/%Y").date()
+    if d1 < d0:
+        print(f"dati MIMIT del {data} più vecchi di quelli sul sito ({cur.group(1)}/{cur.group(2)}/{cur.group(3)}): sito non modificato")
+        sys.exit(0)
 if len(P) < len(ids) * 0.6:
     sys.exit(f"troppi impianti senza prezzo ({len(P)}/{len(ids)}): sito non modificato")
 
