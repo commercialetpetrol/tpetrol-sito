@@ -17,10 +17,14 @@ html = p.read_text(encoding="utf-8")
 ids = sorted(set(re.findall(r'"[A-Z0-9]+", "(\d{4,6})"\]', html)))
 if len(ids) < 20:
     sys.exit(f"id impianti non trovati ({len(ids)})")
-oggi = dt.datetime.now(ROMA).strftime("%d/%m/%Y")
-if f'const PREZZI_DATA="{oggi}";' in html:
-    print(f"prezzi già aggiornati al {oggi}: niente da fare")
-    sys.exit(0)
+adesso = dt.datetime.now(ROMA)
+oggi = adesso.strftime("%d/%m/%Y")
+ieri = (adesso - dt.timedelta(days=1)).strftime("%d/%m/%Y")
+# 14/12/2026: il CSV del MIMIT porta la data del giorno prima, quindi anche «ieri» vale come aggiornato
+for d in (oggi, ieri):
+    if f'const PREZZI_DATA="{d}";' in html:
+        print(f"prezzi già aggiornati al {d}: niente da fare")
+        sys.exit(0)
 
 
 def get(url, timeout):
