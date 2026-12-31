@@ -2,7 +2,8 @@
 
 Sito statico pubblicato con GitHub Pages.
 
-- **Prezzi self**: aggiornati ogni mattina in automatico dall'Osservaprezzi carburanti MIMIT
+- **Prezzi self**: aggiornati ogni ora (9:15-21:15) in automatico dall'Osservaprezzi carburanti MIMIT,
+  in tempo reale impianto per impianto; il CSV giornaliero è la riserva
   (`.github/workflows/prezzi.yml` → `scripts/aggiorna_prezzi.py`).
 - **Contatore rifornimenti** (in `index.html`, oggetto `LIVE`): si aggiorna ogni lunedì dopo la banca dati vendite.
   - `BASE` = 8.938.710 (stima fissa 2015–2020) + somma della colonna "Nr erogazioni" (Stato OK) di tutti i fogli

@@ -2,7 +2,7 @@ name: Aggiorna prezzi MIMIT
 on:
   # 14/12/2026: niente pianificazione interna di GitHub (partiva con ore di ritardo e in UTC).
   # Lo avvia l'attività pianificata di Claude «Aggiorna prezzi MIMIT sul sito»
-  # ogni 2 ore dalle 8:20 alle 20:20 ora italiana; si può avviare anche a mano.
+  # ogni ora dalle 9:15 alle 21:15 ora italiana (dal 31/12/2026); si può avviare anche a mano.
   workflow_dispatch: {}
 permissions:
   contents: write
